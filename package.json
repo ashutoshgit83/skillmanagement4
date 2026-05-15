@@ -1,0 +1,47 @@
+{
+  "name": "skill-tracker",
+  "version": "1.0.0",
+  "description": "Associate Skills Tracker - CAP Application with HANA Cloud",
+  "repository": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "build": "cds build --production",
+    "watch": "cds watch",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@sap/cds": "^8",
+    "@cap-js/sqlite": "^1",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/cds-types": "^0.9"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sql"
+      }
+    },
+    "[development]": {
+      "requires": {
+        "db": {
+          "kind": "sqlite",
+          "credentials": { "url": ":memory:" }
+        }
+      }
+    },
+    "[production]": {
+      "requires": {
+        "db": {
+          "kind": "hana"
+        }
+      }
+    }
+  }
+}
